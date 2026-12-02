@@ -299,8 +299,14 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
   .painel{flex:none !important;min-height:480px}
   .painel::after{opacity:1 !important;background:linear-gradient(0deg,rgba(30,20,12,.94) 0%,rgba(30,20,12,.78) 55%,rgba(30,20,12,0) 88%)}
   .painel .texto{opacity:1 !important;transform:none !important;width:100%}
+  .painel .conteudo p{display:none}
+  .painel .conteudo{margin-top:12px}
+  .painel .acao{margin-top:18px;font-size:15px;padding:11px 18px;white-space:nowrap}
+  .painel .texto{padding:22px}
   .minas{border-radius:24px}
   .caminhos{grid-template-columns:minmax(0,1fr)}
+  .noticias .cab{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:36px}
+  .noticias h2{font-size:min(var(--t-grande),9.4vw);white-space:nowrap}
   .dica{display:block}
   .participe{--alt:56px}
   .folha{border-radius:24px 24px 0 0}
@@ -377,7 +383,7 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
               <div class="conteudo">
                 <p>Assessoramos cooperativas de catadores de materiais recicláveis e grupos de economia solidária em Belo Horizonte e região. Durante a pandemia, catadoras passaram a produzir máscaras para manter a renda.</p>
                 <ul class="projetos" aria-label="Projetos desta frente"><li>Redesol</li><li>ANEFS</li><li>Economia Solidária BH</li></ul>
-                <a class="btn btn-primario acao" href="#">Ver projetos de trabalho e renda</a>
+                <a class="btn btn-primario acao" href="#" aria-label="Saiba mais sobre trabalho e renda">Saiba mais</a>
               </div>
             </div>
           </article>
@@ -388,7 +394,7 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
               <div class="conteudo">
                 <p>Telecentros, a Escola Digital de Uberlândia e a Rede Conhecimentos Livres levam informática e formação a jovens e adultos que estavam fora do mundo digital.</p>
                 <ul class="projetos" aria-label="Projetos desta frente"><li>Escola Digital</li><li>Rede Conhecimentos Livres</li><li>Telecentro Solidário</li></ul>
-                <a class="btn btn-primario acao" href="#">Ver projetos de educação</a>
+                <a class="btn btn-primario acao" href="#" aria-label="Saiba mais sobre educação e inclusão digital">Saiba mais</a>
               </div>
             </div>
           </article>
@@ -399,7 +405,7 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
               <div class="conteudo">
                 <p>Campanhas de arrecadação, hortas comunitárias e entrega de cestas básicas a famílias e cooperativas em momentos de emergência.</p>
                 <ul class="projetos" aria-label="Projetos desta frente"><li>Campanha de Natal</li><li>Horta Mulheres do Girassol</li><li>Ações emergenciais</li></ul>
-                <a class="btn btn-primario acao" href="#">Ver ações contra a fome</a>
+                <a class="btn btn-primario acao" href="#" aria-label="Saiba mais sobre combate à fome">Saiba mais</a>
               </div>
             </div>
           </article>
@@ -500,7 +506,7 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
             <p class="estado-proj">Em execução até dezembro de 2027</p>
             <h3>Fomento, fortalecimento e sustentabilidade da Economia Solidária em Belo Horizonte</h3>
             <p>Declaração de transparência, editais e resultados publicados à medida que o projeto avança.</p>
-            <a class="btn btn-primario" href="#">Ver documentos do projeto</a>
+            <a class="btn btn-primario" href="#" aria-label="Saiba mais sobre o projeto de economia solidária em execução">Saiba mais</a>
           </div>
         </div>
         <ul class="processos" aria-label="Outros processos e prestações de contas">
@@ -519,7 +525,7 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
             <span class="sobre">Notícias</span>
             <h2>Do nosso <em>dia a dia</em></h2>
           </div>
-          <a class="btn btn-contorno" href="#">Todas as notícias</a>
+          <a class="btn btn-contorno" href="#">Mais notícias</a>
         </div>
         <div class="grade">
           <a class="noticia destaque" href="#">
