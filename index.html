@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ONG Moradia e Cidadania MG: proposta de nova home</title>
+<meta name="description" content="Desde 1993, empregados da CAIXA e comunidades de Minas Gerais trabalham juntos por educação, trabalho e renda e no combate à fome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-construcao.webp">
+<style>
+:root{
+  /* papel */
+  --pergaminho:#FEF9EF;
+  --papel:#F5EEE1;
+  --taupe:#D1C9BF;
+  /* tinta */
+  --tinta:#2A2B2F;
+  --carvao:#333333;
+  --grafite:#515151;
+  /* marca */
+  --telha:#B4561B;       /* acento único: laranja da logo escurecido para contraste */
+  --telhado:#E67817;     /* laranja original, só em formas grandes */
+  --claro:#F2A766;       /* laranja sobre fundo escuro */
+  --noite:#0B2A4A;       /* superfície escura, puxada do azul da logo */
+
+  --titulo:var(--sans);  /* fonte dos títulos */
+  --t-grande:clamp(46px,min(6.4vw,10vh),108px);  /* tamanho único dos títulos grandes (hero e seções) */
+  --sans:"Poppins",system-ui,sans-serif;
+  --max:1280px;
+  --gut:clamp(20px,4vw,40px);
+  --sec:clamp(80px,10vw,144px);
+  --topo:84px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--topo)}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--sans);color:var(--carvao);background:var(--pergaminho);font-size:17px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--telha);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+p{margin:0 0 1em;max-width:62ch}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--pergaminho);padding:8px 14px;z-index:50}
+
+/* Tipografia editorial: romano + itálico na mesma linha */
+h1,h2,h3{font-family:var(--titulo);font-weight:500;letter-spacing:-.03em;line-height:1.04;color:var(--tinta);margin:0}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
+h2{font-size:var(--t-grande);line-height:1.02}
+h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
+.sobre{display:block;font-size:14px;font-weight:600;color:var(--telha);margin-bottom:16px;letter-spacing:-.01em}
+
+/* Botões em pílula */
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:13px 26px;border-radius:40px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:background-color .2s,color .2s,border-color .2s}
+.btn-primario{background:var(--telha);color:var(--pergaminho)}
+.btn-primario:hover{background:#9A4614}
+.btn-contorno{border-color:var(--telha);color:var(--telha)}
+.btn-contorno:hover{background:var(--telha);color:var(--pergaminho)}
+.btn-claro{border-color:rgba(254,249,239,.7);color:var(--pergaminho)}
+.btn-claro:hover{background:var(--pergaminho);color:var(--tinta);border-color:var(--pergaminho)}
+
+/* Cabeçalho */
+.topo{position:sticky;top:0;z-index:20;height:var(--topo);background:rgba(254,249,239,.94);backdrop-filter:blur(10px) saturate(1.2);border-bottom:1px solid var(--taupe)}
+.topo .wrap{display:flex;align-items:center;gap:32px;height:100%}
+.topo .marca img{height:65px;width:auto}
+.menu{display:flex;gap:28px;margin:0 auto;list-style:none;padding:0}
+.menu a{text-decoration:none;font-size:14px;font-weight:500;color:var(--tinta);padding:6px 0;background:linear-gradient(var(--telha),var(--telha)) 0 100%/0 1.5px no-repeat;transition:background-size .25s}
+.menu a:hover{background-size:100% 1.5px}
+.topo .acoes{display:flex;gap:8px;align-items:center}
+.topo .btn{padding:9px 20px;font-size:15px}
+.fantasma{padding:9px 14px;font-size:15px;font-weight:600;text-decoration:none;border-radius:40px;color:var(--tinta)}
+.fantasma:hover{background:var(--papel)}
+.abrir-menu{display:none;margin-left:auto;background:none;border:1.5px solid var(--tinta);color:var(--tinta);border-radius:40px;padding:8px 18px;font:inherit;font-weight:600;font-size:15px}
+
+/* Hero: fica preso enquanto a página sobe por cima dele */
+.hero{position:sticky;top:var(--topo);height:calc(100svh - var(--topo));min-height:600px;max-height:1000px;overflow:hidden;color:var(--pergaminho);background:#3A2A1E}
+.hero .foto{position:absolute;inset:0;background:url(img/hero-construcao.webp) 62% 40%/cover}
+.hero .foto::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(30,20,12,.82) 0%,rgba(30,20,12,.55) 38%,rgba(30,20,12,0) 68%),
+  linear-gradient(0deg,rgba(30,20,12,.75) 0%,rgba(30,20,12,0) 45%)}
+.hero .veu{position:absolute;inset:0;background:var(--tinta);opacity:0;pointer-events:none}
+.hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:safe flex-end;padding-top:40px;padding-bottom:clamp(32px,5vh,56px)}
+.hero h1{color:var(--pergaminho);font-size:var(--t-grande);line-height:1.02;max-width:11ch}
+.hero .lead{font-size:clamp(16px,1.2vw,19px);font-weight:300;color:rgba(254,249,239,.86);max-width:44ch;margin:clamp(18px,3vh,28px) 0 clamp(20px,3vh,30px)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.numeros{display:flex;margin:clamp(24px,4.5vh,48px) 0 0;list-style:none;border-top:1px solid rgba(254,249,239,.25);padding:22px 0 0;max-width:760px}
+.numeros li{flex:1;padding:0 24px;border-left:1px solid rgba(254,249,239,.25)}
+.numeros li:first-child{padding-left:0;border-left:0}
+.numeros b{display:block;font-family:var(--titulo);font-weight:400;font-size:clamp(28px,min(2.8vw,4.8vh),42px);line-height:1;letter-spacing:0}
+.numeros span{display:block;font-size:14px;color:rgba(254,249,239,.75);margin-top:6px}
+.hero .credito{position:absolute;right:var(--gut);bottom:20px;font-size:12px;color:rgba(254,249,239,.6);margin:0}
+
+/* Tudo depois do hero sobe por cima dele, como uma folha */
+.folha{position:relative;z-index:2;background:var(--pergaminho);border-radius:32px 32px 0 0;box-shadow:0 -24px 60px rgba(42,43,47,.18)}
+
+/* Frentes */
+.frentes{padding:var(--sec) 0}
+.cab-sec{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.cab-sec p{margin:0;font-size:clamp(18px,1.4vw,20px);font-weight:300}
+.paineis{display:flex;gap:12px;height:clamp(540px,74vh,700px)}
+.painel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:24px;background:var(--noite);color:var(--pergaminho);transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.painel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--foco,50%) center}
+/* fechado: só a foto, sem véu; aberto: degradê, texto e botão aparecem */
+.painel::after{content:"";position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .5s;background:linear-gradient(0deg,rgba(30,20,12,.92) 0%,rgba(30,20,12,.7) 35%,rgba(30,20,12,.25) 60%,rgba(30,20,12,0) 80%)}
+.painel .texto{position:absolute;left:0;bottom:0;z-index:2;width:min(600px,52vw);padding:clamp(24px,2.8vw,40px);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s}
+.painel h3{color:var(--pergaminho);font-size:clamp(34px,3.4vw,52px);line-height:1}
+.painel .conteudo{max-width:50ch;margin-top:16px}
+.painel .conteudo p{color:rgba(254,249,239,.88);font-size:17px;font-weight:300}
+.painel .acao{margin-top:24px}
+.painel .acao:focus-visible{outline:2px solid var(--pergaminho);outline-offset:3px}
+/* Estado aberto: o painel com o mouse (ou foco); sem nenhum, o primeiro */
+.painel:hover,.painel:focus-within,.paineis:not(:has(.painel:hover,.painel:focus-within)) .painel.inicial{flex-grow:3.2}
+.painel:hover::after,.painel:focus-within::after,.paineis:not(:has(.painel:hover,.painel:focus-within)) .painel.inicial::after{opacity:1}
+.painel:hover .texto,.painel:focus-within .texto,.paineis:not(:has(.painel:hover,.painel:focus-within)) .painel.inicial .texto{opacity:1;transform:none;transition:opacity .45s .3s,transform .45s .3s}
+.projetos{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 0;font-size:14px;font-weight:500}
+.projetos li:not(:last-child)::after{content:"·";color:var(--telhado);padding:0 14px;font-weight:700}
+
+/* Minas */
+.minas{position:relative;z-index:1;isolation:isolate;overflow:hidden;background:var(--noite);color:var(--pergaminho);padding:var(--sec) 0;border-radius:32px}
+.minas .fundo{position:absolute;inset:-12% 0;z-index:-2;background:url(img/paisagem-montanhas-cidade.webp) center 60%/cover;opacity:.6}
+.minas::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,42,74,.94) 0%,rgba(11,42,74,.72) 45%,rgba(11,42,74,.35) 100%)}
+.minas .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.minas .sobre{color:var(--claro)}
+.minas h2{color:var(--pergaminho)}
+.minas .intro{color:rgba(254,249,239,.8);font-weight:300;margin:24px 0 32px;font-size:clamp(18px,1.4vw,20px)}
+.cidades{list-style:none;margin:0;padding:0;border-top:1px solid rgba(254,249,239,.2)}
+.cidades button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(254,249,239,.2);font-family:var(--titulo);font-size:clamp(21px,1.7vw,24px);transition:color .2s,padding .25s}
+.cidades button small{font-family:var(--sans);font-size:14px;color:rgba(254,249,239,.65);text-align:right}
+.cidades button:focus-visible{outline:2px solid var(--claro);outline-offset:2px}
+.cidades button.on{color:var(--claro);padding-left:10px}
+.mapa{width:100%;height:auto;overflow:visible}
+.mapa .estado{fill:rgba(254,249,239,.07);stroke:rgba(254,249,239,.6);stroke-width:2;stroke-linejoin:round}
+.mapa .arco{fill:none;stroke:var(--telhado);stroke-width:2.5;stroke-linecap:round;transition:stroke-width .2s}
+.mapa .arco.on{stroke-width:6}
+.mapa circle{transform-box:fill-box;transform-origin:center}
+.mapa .ponto{fill:var(--pergaminho);transition:fill .2s}
+.mapa .ponto.on{fill:var(--telhado)}
+.mapa .sede{fill:var(--telhado);stroke:var(--pergaminho);stroke-width:4}
+.mapa text{fill:var(--pergaminho);font-family:var(--sans);font-size:23px;font-weight:500;letter-spacing:-.01em;paint-order:stroke;stroke:var(--noite);stroke-width:6px;stroke-linejoin:round;transition:fill .2s}
+.mapa text.sede-nome{font-family:var(--titulo);font-size:32px;font-style:italic}
+.mapa text.on{fill:var(--claro)}
+
+/* História */
+.historia{background:var(--papel);padding:calc(var(--sec) + 32px) 0 var(--sec);margin-top:-32px;position:relative;z-index:0}
+.historia .topo-hist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:end}
+.missao{font-family:var(--titulo);font-size:clamp(24px,2.2vw,32px);line-height:1.25;font-weight:300;color:var(--tinta);margin:0;max-width:36ch;letter-spacing:0}
+.rolagem{overflow-x:auto;margin-top:clamp(48px,6vw,80px);padding-bottom:8px;scrollbar-width:thin}
+.regua{list-style:none;padding:0;position:relative;min-width:1100px;height:420px;margin:0 var(--gut)}
+@media (min-width:1280px){.regua{max-width:calc(var(--max) - 2*var(--gut));margin:0 auto}}
+.regua .eixo{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--tinta);transform-origin:left}
+.regua .anos{position:absolute;left:0;right:0;top:calc(50% - 4px);height:9px;background:repeating-linear-gradient(to right,var(--tinta) 0 1px,transparent 1px calc(100%/33));opacity:.45;transform-origin:left}
+.regua .faixa{position:absolute;top:calc(50% - 3px);height:6px;background:var(--telha);border-radius:3px;left:45.45%;right:0;transform-origin:left}
+.regua .cortina{position:absolute;left:0;right:-2px;top:calc(50% - 7px);height:14px;overflow:hidden;pointer-events:none}
+.regua .cortina i{position:absolute;inset:0;background:var(--papel);transform:translateX(101%)}
+.js .regua .cortina i{transform:none}
+.regua .faixa span{position:absolute;top:16px;left:0;font-size:14px;color:var(--grafite);white-space:nowrap}
+.ev{position:absolute;left:calc(var(--x)*1%);width:210px;padding:0 0 0 14px;border-left:1px solid var(--tinta)}
+.ev.cima{bottom:50%;padding-bottom:22px}
+.ev.baixo{top:50%;padding-top:42px}
+.ev.dir{transform:translateX(-100%);border-left:0;border-right:1px solid var(--tinta);padding:0 14px 0 0;text-align:right}
+.ev.dir.cima{padding-bottom:22px}
+.ev.dir.baixo{padding-top:42px}
+.ev.estreito{width:170px}
+.ev b{display:block;font-family:var(--titulo);font-size:36px;line-height:1;font-weight:400;color:var(--tinta);letter-spacing:0}
+.ev p{margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--grafite)}
+.dica{display:none;font-size:14px;color:var(--grafite);margin:12px var(--gut) 0}
+
+/* Transparência */
+.transparencia{padding:var(--sec) 0}
+.transparencia .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,88px)}
+.atual{margin-top:36px;background:var(--papel);border-radius:24px;padding:clamp(28px,3vw,40px)}
+.atual .estado-proj{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--telha);margin:0 0 16px}
+.atual .estado-proj::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--telha);box-shadow:0 0 0 4px rgba(180,86,27,.18)}
+.atual h3{margin-bottom:14px}
+.atual p{font-size:16px;color:var(--grafite)}
+.processos{list-style:none;padding:0;margin:0;align-self:end;border-top:1px solid var(--tinta)}
+.processos li{border-bottom:1px solid var(--taupe)}
+.processos a{text-decoration:none;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:22px 0;align-items:baseline}
+.processos .ano{font-family:var(--titulo);font-style:italic;font-weight:300;font-size:26px;color:var(--telha);letter-spacing:0}
+.processos strong{display:block;font-weight:600;font-size:18px;color:var(--tinta);line-height:1.3}
+.processos span span{display:block;font-size:14px;color:var(--grafite);margin-top:4px}
+.processos a:hover strong{text-decoration:underline;text-decoration-color:var(--telha);text-underline-offset:5px;text-decoration-thickness:1.5px}
+
+/* Notícias */
+.noticias{background:var(--papel);padding:var(--sec) 0 calc(var(--sec) + 40px)}
+.noticias .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.noticias .grade{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}
+.noticia{text-decoration:none;display:block}
+.noticia img{width:100%;object-fit:cover;border-radius:24px;aspect-ratio:16/9}
+.noticia time{display:block;font-size:14px;color:var(--grafite);margin:18px 0 6px}
+.noticia h3{font-size:clamp(22px,1.9vw,26px);line-height:1.2}
+.noticia:hover h3{text-decoration:underline;text-decoration-color:var(--telha);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.noticia.destaque h3{font-size:clamp(30px,3vw,44px);line-height:1.08}
+.lateral{display:grid;gap:28px;align-content:start}
+.lateral .noticia{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:28px;border-bottom:1px solid var(--taupe)}
+.lateral .noticia:last-child{border-bottom:0}
+.lateral .noticia img{aspect-ratio:1;border-radius:16px}
+.lateral .noticia time{margin-top:0}
+
+/* Participe: o telhado sobe por trás da seção */
+.participe{--alt:110px;background:var(--noite);color:var(--pergaminho);padding:var(--sec) 0;position:relative}
+.participe .cumeeira{position:absolute;left:0;bottom:100%;width:100%;height:var(--alt);display:block;fill:var(--noite);margin-bottom:-1px}
+.participe .sobre{color:var(--claro)}
+.participe h2{color:var(--pergaminho);max-width:12ch}
+.caminhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.caminho{background:rgba(254,249,239,.06);border:1px solid rgba(254,249,239,.14);border-radius:24px;padding:36px 32px;display:flex;flex-direction:column}
+.caminho h3{color:var(--pergaminho);margin-bottom:12px}
+.caminho p{flex:1;color:rgba(254,249,239,.78);font-size:16px}
+.caminho .btn{align-self:flex-start;margin-top:8px}
+
+/* Rodapé */
+.rodape{background:var(--noite);color:rgba(254,249,239,.8);padding:0 0 40px;font-size:15px}
+.rodape .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:40px}
+.rodape .wrap>div:first-child,.rodape .wrap>div{border-top:1px solid rgba(254,249,239,.14);padding-top:48px}
+.rodape .selo{background:var(--pergaminho);border-radius:16px;padding:14px 18px;display:inline-block}
+.rodape .selo img{height:64px;width:auto}
+.rodape h4{margin:0 0 12px;color:var(--pergaminho);font-family:var(--titulo);font-weight:400;font-size:22px;letter-spacing:0}
+.rodape p{margin:0 0 6px}
+.rodape a{color:rgba(254,249,239,.9)}
+.rodape .fim{grid-column:1/-1;max-width:none;border-top:1px solid rgba(254,249,239,.14);padding-top:24px;margin-top:16px;font-size:13px;color:rgba(254,249,239,.55)}
+
+/* ---------- Transições de rolagem ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* Abertura: uma única sequência ao carregar */
+  .hero .foto{animation:assenta 1.6s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1,.hero .lead,.hero .ctas,.numeros{animation:surge .9s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1{animation-delay:.25s}
+  .hero .lead{animation-delay:.45s}
+  .hero .ctas{animation-delay:.55s}
+  .numeros{animation-delay:.7s}
+  @keyframes assenta{from{transform:scale(1.08)}to{transform:none}}
+  @keyframes surge{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+  /* Revelações por classe (IntersectionObserver): funcionam em todo navegador */
+  .js .regua .cortina i{transition:transform 1.8s cubic-bezier(.45,0,.2,1)}
+  .js .regua .faixa span{opacity:0;transition:opacity .5s 1.6s}
+  .js .regua .ev{opacity:0;translate:0 12px;transition:opacity .6s,translate .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--x) * 18ms)}
+  .js .regua.visto .cortina i{transform:translateX(101%)}
+  .js .regua.visto .faixa span,.js .regua.visto .ev{opacity:1;translate:0 0}
+
+  .js .mapa .arco{opacity:0;transition:opacity .6s,stroke-width .2s;transition-delay:calc(var(--i) * 120ms + .3s),0s}
+  .js .mapa .ponto,.js .mapa .nomes text{opacity:0;transition:opacity .4s,fill .2s;transition-delay:calc(var(--i) * 120ms + .5s),0s}
+  .js .mapa .sede{transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+  .js .mapa.visto .arco{opacity:1}
+  .js .mapa.visto .ponto,.js .mapa.visto .nomes text{opacity:1}
+  .js .mapa.visto .sede{transform:none}
+
+  /* Transições ligadas à rolagem, onde o navegador suporta */
+  @supports (animation-timeline:view()){
+    /* O hero recua e escurece enquanto a folha sobe por cima */
+    .hero .wrap{animation:recua linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+    .hero .veu{animation:escurece linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+    @keyframes recua{to{transform:translateY(-60px) scale(.96);opacity:.15}}
+    @keyframes escurece{to{opacity:.55}}
+
+    /* Os painéis se aproximam ao entrar */
+    .paineis{animation:aproxima linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    @keyframes aproxima{from{transform:scale(.92)}to{transform:none}}
+
+    /* A paisagem de Minas se move mais devagar que a página */
+    .minas .fundo{animation:paralaxe linear both;animation-timeline:view();animation-range:cover}
+    @keyframes paralaxe{from{transform:translateY(-8%)}to{transform:translateY(8%)}}
+
+    /* O telhado do convite se ergue */
+    .participe .cumeeira{animation:ergue linear both;animation-timeline:view(block);animation-range:entry -10% entry 60%}
+    @keyframes ergue{from{transform:translateY(100%)}to{transform:none}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.painel,.painel img{transition:none}}
+
+/* Responsivo */
+@media (max-width:1080px){
+  .menu,.topo .acoes{display:none}
+  .abrir-menu{display:block}
+  .topo.aberto{height:auto}
+  .topo.aberto .wrap{flex-wrap:wrap;padding-top:9px;padding-bottom:18px}
+  .topo.aberto .menu{display:flex;flex-direction:column;gap:12px;width:100%;order:3;margin:8px 0 0}
+  .topo.aberto .acoes{display:flex;order:4}
+}
+@media (max-width:860px){
+  :root{--topo:70px}
+  .topo .marca img{height:53px}
+  .cab-sec,.minas .wrap,.historia .topo-hist,.transparencia .wrap,.noticias .grade,.rodape .wrap{grid-template-columns:minmax(0,1fr)}
+  .rodape .wrap>div+div{border-top:0;padding-top:0}
+  .hero{min-height:560px}
+  .hero .foto{background-position:72% 40%}
+  .hero .foto::after{background:linear-gradient(0deg,rgba(30,20,12,.9) 0%,rgba(30,20,12,.72) 50%,rgba(30,20,12,.35) 100%)}
+  .projetos{gap:6px 18px}
+  .projetos li::after{content:none !important}
+  .mapa .nomes text:not(.sede-nome){display:none}
+  .mapa text.sede-nome{font-size:44px}
+  .mapa .ponto{r:13px}
+  .numeros li{padding:0 14px}
+  .numeros span{font-size:13px}
+  .paineis{flex-direction:column;height:auto}
+  .painel{flex:none !important;min-height:480px}
+  .painel::after{opacity:1 !important;background:linear-gradient(0deg,rgba(30,20,12,.94) 0%,rgba(30,20,12,.78) 55%,rgba(30,20,12,0) 88%)}
+  .painel .texto{opacity:1 !important;transform:none !important;width:100%}
+  .minas{border-radius:24px}
+  .caminhos{grid-template-columns:minmax(0,1fr)}
+  .dica{display:block}
+  .participe{--alt:56px}
+  .folha{border-radius:24px 24px 0 0}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .numeros{flex-direction:column;gap:12px}
+  .numeros li{padding:0;border-left:0;display:flex;align-items:baseline;gap:12px}
+  .numeros b{min-width:3.2ch}
+  .numeros span{margin:0}
+  .lateral .noticia{grid-template-columns:92px minmax(0,1fr);gap:14px}
+  .processos a{grid-template-columns:56px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="ONG Moradia e Cidadania, página inicial"><img src="img/logo-moradia.png" alt="ONG Moradia e Cidadania, criada pelos empregados da CAIXA" width="640" height="536"></a>
+    <button class="abrir-menu" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    <ul class="menu" id="menu-principal">
+      <li><a href="#o-que-fazemos">O que fazemos</a></li>
+      <li><a href="#onde-estamos">Onde estamos</a></li>
+      <li><a href="#quem-somos">Quem somos</a></li>
+      <li><a href="#transparencia">Transparência</a></li>
+      <li><a href="#noticias">Notícias</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <div class="acoes">
+      <a class="fantasma" href="#participe">Doar</a>
+      <a class="btn btn-primario" href="#participe">Associe-se</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="foto" role="img" aria-label="Vizinhos erguem juntos o telhado de uma casa de tijolos num morro de Belo Horizonte, ao entardecer"></div>
+    <div class="veu" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 id="titulo">Cidadania se constrói em <em>mutirão.</em></h1>
+      <p class="lead">Desde 1993, empregados da CAIXA e comunidades de Minas Gerais trabalham juntos por educação, trabalho e renda e no combate à fome.</p>
+      <div class="ctas">
+        <a class="btn btn-primario" href="#participe">Quero me associar</a>
+        <a class="btn btn-claro" href="#participe">Fazer uma doação</a>
+      </div>
+      <ul class="numeros">
+        <li><b>1993</b><span>Criada por empregados da CAIXA</span></li>
+        <li><b>80+</b><span>Instituições apoiadas em Minas</span></li>
+        <li><b>9</b><span>Cidades com escritório ou comitê</span></li>
+      </ul>
+    </div>
+    <p class="credito">Imagem ilustrativa</p>
+  </section>
+
+  <div class="folha">
+    <section class="frentes" id="o-que-fazemos">
+      <div class="wrap">
+        <div class="cab-sec">
+          <div>
+            <span class="sobre">O que fazemos</span>
+            <h2>Três frentes, <em>um só trabalho</em></h2>
+          </div>
+          <p>As ações seguem diretrizes definidas democraticamente por todas as coordenações. Em Minas, elas se organizam assim.</p>
+        </div>
+
+        <div class="paineis">
+          <article class="painel inicial" style="--foco:60%">
+            <img src="img/trabalho-reciclagem.webp" alt="Catadora sorridente separa papelão na esteira de uma cooperativa de reciclagem" loading="lazy">
+            <div class="texto">
+              <h3>Trabalho e renda</h3>
+              <div class="conteudo">
+                <p>Assessoramos cooperativas de catadores de materiais recicláveis e grupos de economia solidária em Belo Horizonte e região. Durante a pandemia, catadoras passaram a produzir máscaras para manter a renda.</p>
+                <ul class="projetos" aria-label="Projetos desta frente"><li>Redesol</li><li>ANEFS</li><li>Economia Solidária BH</li></ul>
+                <a class="btn btn-primario acao" href="#">Ver projetos de trabalho e renda</a>
+              </div>
+            </div>
+          </article>
+          <article class="painel" style="--foco:44%">
+            <img src="img/educacao-inclusao-digital-v2.webp" alt="Senhor aprende a usar o computador com a ajuda de uma jovem instrutora em um telecentro comunitário" loading="lazy">
+            <div class="texto">
+              <h3>Educação e inclusão digital</h3>
+              <div class="conteudo">
+                <p>Telecentros, a Escola Digital de Uberlândia e a Rede Conhecimentos Livres levam informática e formação a jovens e adultos que estavam fora do mundo digital.</p>
+                <ul class="projetos" aria-label="Projetos desta frente"><li>Escola Digital</li><li>Rede Conhecimentos Livres</li><li>Telecentro Solidário</li></ul>
+                <a class="btn btn-primario acao" href="#">Ver projetos de educação</a>
+              </div>
+            </div>
+          </article>
+          <article class="painel" style="--foco:62%">
+            <img src="img/combate-fome.webp" alt="Voluntários montam cestas de alimentos em um galpão comunitário; uma voluntária entrega uma cesta sorrindo" loading="lazy">
+            <div class="texto">
+              <h3>Combate à fome</h3>
+              <div class="conteudo">
+                <p>Campanhas de arrecadação, hortas comunitárias e entrega de cestas básicas a famílias e cooperativas em momentos de emergência.</p>
+                <ul class="projetos" aria-label="Projetos desta frente"><li>Campanha de Natal</li><li>Horta Mulheres do Girassol</li><li>Ações emergenciais</li></ul>
+                <a class="btn btn-primario acao" href="#">Ver ações contra a fome</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="minas" id="onde-estamos">
+      <div class="fundo" aria-hidden="true"></div>
+      <div class="wrap">
+        <div>
+          <span class="sobre">Onde estamos</span>
+          <h2>De Uberlândia a Valadares, <em>em rede</em></h2>
+          <p class="intro">Comitês locais levam as ações da ONG às comunidades de todas as regiões do estado. A coordenação fica em Belo Horizonte.</p>
+          <ul class="cidades" aria-label="Escritório e comitês regionais">
+            <li><button type="button" data-c="bh">Belo Horizonte <small>Escritório e coordenação</small></button></li>
+            <li><button type="button" data-c="ara">Araxá</button></li>
+            <li><button type="button" data-c="div">Divinópolis</button></li>
+            <li><button type="button" data-c="gv">Governador Valadares</button></li>
+            <li><button type="button" data-c="poc">Poços de Caldas</button></li>
+            <li><button type="button" data-c="pa">Pouso Alegre</button></li>
+            <li><button type="button" data-c="ubb">Uberaba</button></li>
+            <li><button type="button" data-c="udi">Uberlândia <small>Escola Digital</small></button></li>
+            <li><button type="button" data-c="var">Varginha</button></li>
+          </ul>
+        </div>
+        <svg class="mapa" viewBox="0 0 1000 816" role="img" aria-labelledby="mapa-t">
+          <title id="mapa-t">Mapa de Minas Gerais com o escritório em Belo Horizonte ligado aos oito comitês regionais</title>
+          <path class="estado" d="M300,387 L292,393 L284,395 L284,396 L276,401 L269,394 L251,386 L247,384 L241,388 L213,386 L201,387 L190,382 L186,384 L177,391 L164,392 L160,403 L156,407 L149,413 L139,404 L133,404 L118,411 L115,411 L111,414 L90,410 L86,417 L69,418 L61,425 L51,440 L45,457 L35,460 L27,465 L27,468 L19,477 L15,488 L19,492 L9,492 L10,503 L0,513 L0,522 L3,550 L14,541 L17,539 L31,534 L38,529 L43,524 L52,522 L63,530 L77,530 L83,530 L89,534 L101,536 L115,535 L127,534 L142,540 L160,539 L155,553 L159,564 L159,566 L166,572 L171,567 L176,556 L184,558 L186,580 L192,583 L194,580 L192,568 L198,557 L206,556 L214,558 L224,555 L231,554 L252,554 L254,546 L265,556 L273,545 L281,554 L283,549 L285,541 L293,541 L304,546 L312,541 L317,539 L332,553 L340,563 L340,563 L336,569 L335,581 L341,588 L348,593 L349,595 L348,595 L352,606 L345,611 L341,623 L341,623 L345,632 L348,640 L351,651 L351,654 L357,661 L361,670 L360,676 L371,675 L381,671 L382,670 L393,672 L395,677 L405,682 L405,690 L401,698 L396,700 L394,709 L389,715 L395,730 L392,731 L386,738 L397,743 L393,748 L391,747 L390,751 L386,759 L391,765 L395,772 L401,775 L410,780 L413,787 L415,793 L408,797 L421,803 L417,808 L420,816 L433,812 L446,815 L454,811 L462,813 L471,809 L476,803 L468,800 L478,792 L475,789 L479,785 L480,792 L488,787 L488,792 L497,786 L502,789 L504,792 L516,788 L525,781 L529,777 L531,777 L543,775 L554,771 L557,769 L557,769 L558,768 L570,766 L570,766 L581,762 L589,755 L597,755 L606,756 L613,753 L613,752 L632,744 L651,737 L655,738 L659,739 L666,736 L680,736 L688,731 L690,731 L699,733 L707,733 L707,734 L706,740 L719,734 L727,730 L749,719 L754,716 L767,710 L767,710 L775,707 L784,704 L777,692 L777,691 L786,682 L784,677 L787,669 L788,668 L790,657 L791,651 L793,649 L798,643 L801,639 L801,638 L795,634 L810,630 L815,622 L815,617 L820,614 L822,607 L824,588 L826,587 L826,582 L823,581 L821,577 L824,571 L828,566 L830,561 L838,561 L861,562 L861,561 L871,536 L873,537 L881,532 L882,520 L883,511 L900,495 L901,488 L904,471 L904,469 L901,459 L892,453 L892,442 L885,437 L876,434 L877,429 L885,429 L895,432 L905,430 L903,418 L893,413 L895,403 L896,396 L881,395 L885,392 L884,382 L893,369 L918,363 L906,352 L916,349 L928,355 L940,343 L954,346 L967,352 L968,343 L967,328 L966,328 L956,317 L950,317 L944,305 L941,301 L933,293 L938,286 L935,273 L943,248 L948,248 L951,249 L951,249 L962,250 L960,230 L959,229 L963,219 L973,219 L977,207 L986,198 L995,192 L1000,175 L995,165 L987,165 L976,156 L966,146 L949,146 L947,142 L941,146 L930,139 L925,133 L919,138 L914,132 L885,143 L868,141 L867,131 L865,117 L865,117 L857,109 L830,83 L826,80 L825,80 L812,87 L804,87 L793,79 L785,82 L783,81 L765,72 L762,69 L753,65 L730,48 L724,43 L703,38 L691,39 L675,51 L671,53 L671,53 L655,44 L640,38 L640,29 L646,13 L649,8 L632,2 L625,3 L603,0 L593,3 L580,8 L563,20 L555,23 L551,33 L536,40 L531,47 L522,46 L513,55 L485,72 L474,82 L453,85 L444,95 L454,67 L447,59 L447,59 L435,66 L422,61 L422,53 L406,43 L400,53 L406,75 L404,76 L395,79 L374,71 L368,76 L367,90 L372,97 L375,106 L367,112 L366,124 L372,128 L378,153 L365,157 L349,158 L333,168 L334,169 L332,184 L321,209 L324,219 L335,224 L341,233 L343,247 L350,257 L345,265 L330,275 L317,292 L315,290 L314,298 L313,302 L319,309 L333,310 L337,317 L328,337 L336,357 L325,367 L323,369 L307,377 L307,383 L300,387Z"/>
+          <g>
+            <path class="arco" pathLength="1" style="--i:0" data-c="div" d="M635,534 Q593,495 551,555"/>
+            <path class="arco" pathLength="1" style="--i:1" data-c="gv" d="M635,534 Q724,414 813,434"/>
+            <path class="arco" pathLength="1" style="--i:2" data-c="var" d="M635,534 Q569,571 502,688"/>
+            <path class="arco" pathLength="1" style="--i:3" data-c="ara" d="M635,534 Q501,449 367,503"/>
+            <path class="arco" pathLength="1" style="--i:4" data-c="pa" d="M635,534 Q546,603 456,752"/>
+            <path class="arco" pathLength="1" style="--i:5" data-c="poc" d="M635,534 Q518,572 401,711"/>
+            <path class="arco" pathLength="1" style="--i:6" data-c="ubb" d="M635,534 Q457,370 278,518"/>
+            <path class="arco" pathLength="1" style="--i:7" data-c="udi" d="M635,534 Q441,357 247,440"/>
+          </g>
+          <g>
+            <circle class="ponto" style="--i:0" data-c="div" cx="551" cy="555" r="9"/>
+            <circle class="ponto" style="--i:1" data-c="gv" cx="813" cy="434" r="9"/>
+            <circle class="ponto" style="--i:2" data-c="var" cx="502" cy="688" r="9"/>
+            <circle class="ponto" style="--i:3" data-c="ara" cx="367" cy="503" r="9"/>
+            <circle class="ponto" style="--i:4" data-c="pa" cx="456" cy="752" r="9"/>
+            <circle class="ponto" style="--i:5" data-c="poc" cx="401" cy="711" r="9"/>
+            <circle class="ponto" style="--i:6" data-c="ubb" cx="278" cy="518" r="9"/>
+            <circle class="ponto" style="--i:7" data-c="udi" cx="247" cy="440" r="9"/>
+            <circle class="sede" data-c="bh" cx="635" cy="534" r="16"/>
+          </g>
+          <g class="nomes" aria-hidden="true">
+            <text data-c="bh" class="sede-nome" style="--i:-1" x="660" y="546">Belo Horizonte</text>
+            <text data-c="div" style="--i:0" x="551" y="592" text-anchor="middle">Divinópolis</text>
+            <text data-c="gv" style="--i:1" x="813" y="410" text-anchor="middle">Governador Valadares</text>
+            <text data-c="var" style="--i:2" x="517" y="696">Varginha</text>
+            <text data-c="ara" style="--i:3" x="380" y="492">Araxá</text>
+            <text data-c="pa" style="--i:4" x="456" y="790" text-anchor="middle">Pouso Alegre</text>
+            <text data-c="poc" style="--i:5" x="386" y="719" text-anchor="end">Poços de Caldas</text>
+            <text data-c="ubb" style="--i:6" x="266" y="550" text-anchor="end">Uberaba</text>
+            <text data-c="udi" style="--i:7" x="236" y="424" text-anchor="end">Uberlândia</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="historia" id="quem-somos">
+      <div class="wrap topo-hist">
+        <div>
+          <span class="sobre">Quem somos</span>
+          <h2>Uma história de <em>33 anos</em></h2>
+        </div>
+        <p class="missao">Promovemos a cidadania de populações em situação de vulnerabilidade social, com ênfase na educação, na geração de trabalho e renda e no combate à fome e à miséria.</p>
+      </div>
+      <div class="rolagem" tabindex="0" aria-label="Linha do tempo de 1993 a 2026">
+        <ol class="regua">
+          <li class="eixo" aria-hidden="true"></li>
+          <li class="anos" aria-hidden="true"></li>
+          <li class="faixa" aria-hidden="true"><span>Assessoria a catadores, sem interrupção desde 2008</span></li>
+          <li class="cortina" aria-hidden="true"><i></i></li>
+          <li class="ev cima" style="--x:0"><b>1993</b><p>Empregados da Caixa Econômica Federal criam o Comitê da Ação da Cidadania.</p></li>
+          <li class="ev baixo" style="--x:21.2"><b>2000</b><p>O comitê se torna a ONG Moradia e Cidadania.</p></li>
+          <li class="ev cima" style="--x:24.2"><b>2001</b><p>Recebe o título de interesse público federal e se torna OSCIP.</p></li>
+          <li class="ev cima" style="--x:45.45"><b>2008</b><p>Começa a assessorar catadores de materiais recicláveis em Belo Horizonte.</p></li>
+          <li class="ev dir baixo" style="--x:81.8"><b>2020</b><p>Na pandemia, catadoras costuram máscaras e cestas chegam a oito associações.</p></li>
+          <li class="ev baixo estreito" style="--x:84.8"><b>2021</b><p>Caravanas Quilombolas percorrem o estado.</p></li>
+          <li class="ev dir cima" style="--x:100"><b>2026</b><p>Novo projeto de economia solidária em BH, até dezembro de 2027.</p></li>
+        </ol>
+      </div>
+      <p class="dica">Arraste para o lado para ver a linha do tempo inteira.</p>
+    </section>
+
+    <section class="transparencia" id="transparencia">
+      <div class="wrap">
+        <div>
+          <span class="sobre">Transparência</span>
+          <h2>Contas <em>abertas</em></h2>
+          <div class="atual">
+            <p class="estado-proj">Em execução até dezembro de 2027</p>
+            <h3>Fomento, fortalecimento e sustentabilidade da Economia Solidária em Belo Horizonte</h3>
+            <p>Declaração de transparência, editais e resultados publicados à medida que o projeto avança.</p>
+            <a class="btn btn-primario" href="#">Ver documentos do projeto</a>
+          </div>
+        </div>
+        <ul class="processos" aria-label="Outros processos e prestações de contas">
+          <li><a href="#"><span class="ano">2025</span><span><strong>Ações de Fomento e Fortalecimento da Economia Solidária em BH</strong><span>Termo de Fomento nº 978511/2025, Ministério do Trabalho e Emprego</span></span></a></li>
+          <li><a href="#"><span class="ano">2024</span><span><strong>Nas Trilhas da Economia Popular Solidária</strong><span>Termo de Fomento nº 006911/2024, Ministério do Trabalho e Emprego</span></span></a></li>
+          <li><a href="#"><span class="ano">2021</span><span><strong>Caravanas Quilombolas no Estado de Minas Gerais</strong><span>Termo de Fomento nº 918372/2021, Ministério dos Direitos Humanos</span></span></a></li>
+          <li><a href="#"><span class="ano" aria-hidden="true"></span><span><strong>Balanços contábeis e estatuto</strong><span>Documentos institucionais da OSC</span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="noticias" id="noticias">
+      <div class="wrap">
+        <div class="cab">
+          <div>
+            <span class="sobre">Notícias</span>
+            <h2>Do nosso <em>dia a dia</em></h2>
+          </div>
+          <a class="btn btn-contorno" href="#">Todas as notícias</a>
+        </div>
+        <div class="grade">
+          <a class="noticia destaque" href="#">
+            <img src="img/economia-solidaria-2027.jpg" alt="Arte do projeto Fomento, Fortalecimento e Sustentabilidade da Economia Solidária, Belo Horizonte" width="1024" height="576" loading="lazy">
+            <time datetime="2026-11-26">26 de novembro de 2026</time>
+            <h3>Novo projeto fortalece a economia solidária em Belo Horizonte em 2027</h3>
+          </a>
+          <div class="lateral">
+            <a class="noticia" href="#">
+              <img src="img/horta.jpg" alt="Mulheres preparando os canteiros da horta comunitária" width="430" height="304" loading="lazy">
+              <div><time datetime="2021-11-18">18 de novembro de 2021</time><h3>Mulheres de Ribeirão das Neves preparam horta comunitária</h3></div>
+            </a>
+            <a class="noticia" href="#">
+              <img src="img/mascaras.jpg" alt="Catadora costurando máscaras" width="749" height="900" loading="lazy">
+              <div><time datetime="2020-08-19">19 de agosto de 2020</time><h3>Catadoras produzem máscaras para garantir renda na pandemia</h3></div>
+            </a>
+            <a class="noticia" href="#">
+              <img src="img/cestas-2.jpg" alt="Entrega de cestas básicas a associações de catadores" width="768" height="512" loading="lazy">
+              <div><time datetime="2020-06-24">24 de junho de 2020</time><h3>Cestas básicas para oito associações de catadores da Redesol</h3></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="participe" id="participe">
+      <svg class="cumeeira" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,110 0,100 62,0 100,110"/></svg>
+      <div class="wrap">
+        <span class="sobre">Participe</span>
+        <h2>Faça parte desse <em>mutirão</em></h2>
+        <div class="caminhos">
+          <div class="caminho">
+            <h3>Empregado da CAIXA</h3>
+            <p>Preencha o formulário de adesão para empregados e faça parte da corrente que apoia projetos em todo o estado.</p>
+            <a class="btn btn-primario" href="#">Associar-me</a>
+          </div>
+          <div class="caminho">
+            <h3>Aposentado da CAIXA</h3>
+            <p>Continue contribuindo depois da aposentadoria. O formulário de adesão é próprio para aposentados.</p>
+            <a class="btn btn-primario" href="#">Associar-me</a>
+          </div>
+          <div class="caminho">
+            <h3>Pessoa ou empresa</h3>
+            <p>Doe recursos, móveis, roupas ou eletrodomésticos. Tudo é destinado a projetos atendidos pela ONG.</p>
+            <a class="btn btn-claro" href="#">Fazer uma doação</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rodape" id="contato">
+      <div class="wrap">
+        <div>
+          <span class="selo"><img src="img/logo-moradia.png" alt="ONG Moradia e Cidadania" width="640" height="536" loading="lazy"></span>
+          <p style="margin-top:20px">Coordenação de Minas Gerais<br>OSCIP desde 2001. CNPJ 01.285.730/0021-92</p>
+        </div>
+        <div>
+          <h4>Escritório</h4>
+          <p>Rua dos Caetés, 530, Ed. Cartacho, sala 804<br>Centro, Belo Horizonte, MG<br>CEP 30120-908</p>
+        </div>
+        <div>
+          <h4>Fale com a gente</h4>
+          <p><a href="tel:+5531996688656">(31) 9 9668-8656</a></p>
+          <p><a href="mailto:administrativomg@gmail.com">administrativomg@gmail.com</a></p>
+        </div>
+        <p class="fim">Proposta de layout para a nova página inicial. Textos e fotos de projetos foram retirados do site atual; as imagens do topo, das três frentes e da paisagem de Minas são ilustrativas, geradas para esta proposta.</p>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  // Menu no celular
+  const b=document.querySelector('.abrir-menu'),t=document.getElementById('topo');
+  b.addEventListener('click',()=>{const a=t.classList.toggle('aberto');b.setAttribute('aria-expanded',a);b.textContent=a?'Fechar':'Menu';});
+
+  // Mapa: lista e pontos destacam a mesma cidade
+  const marcaveis=document.querySelectorAll('.minas [data-c]');
+  function destaca(c){marcaveis.forEach(el=>el.classList.toggle('on',el.dataset.c===c));}
+  document.querySelectorAll('.cidades button,.mapa circle').forEach(el=>{
+    el.addEventListener('mouseenter',()=>destaca(el.dataset.c));
+    el.addEventListener('focus',()=>destaca(el.dataset.c));
+  });
+  document.querySelector('.minas').addEventListener('mouseleave',()=>destaca(null));
+
+  // Mapa e linha do tempo se montam quando entram na tela
+  let alvos=[...document.querySelectorAll('.mapa,.regua')],pendente=false;
+  function confere(){
+    pendente=false;
+    alvos=alvos.filter(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.7&&r.bottom>0){el.classList.add('visto');return false;}return true;});
+    if(!alvos.length)removeEventListener('scroll',agenda);
+  }
+  function agenda(){if(!pendente){pendente=true;requestAnimationFrame(confere);}}
+  addEventListener('scroll',agenda,{passive:true});
+  confere();
+</script>
+</body>
+</html>
