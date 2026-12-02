@@ -67,6 +67,8 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
 .topo{position:sticky;top:0;z-index:20;height:var(--topo);background:rgba(254,249,239,.94);backdrop-filter:blur(10px) saturate(1.2);border-bottom:1px solid var(--taupe)}
 .topo .wrap{display:flex;align-items:center;gap:32px;height:100%}
 .topo .marca img{height:65px;width:auto}
+.gaveta{display:contents}
+.gaveta-contato{display:none}
 .menu{display:flex;gap:28px;margin:0 auto;list-style:none;padding:0}
 .menu a{text-decoration:none;font-size:14px;font-weight:500;color:var(--tinta);padding:6px 0;background:linear-gradient(var(--telha),var(--telha)) 0 100%/0 1.5px no-repeat;transition:background-size .25s}
 .menu a:hover{background-size:100% 1.5px}
@@ -270,16 +272,39 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
     @keyframes ergue{from{transform:translateY(100%)}to{transform:none}}
   }
 }
-@media (prefers-reduced-motion:reduce){.painel,.painel img{transition:none}}
+@media (prefers-reduced-motion:reduce){.painel,.painel img,.gaveta,.gaveta .menu li{transition:none !important}}
 
 /* Responsivo */
 @media (max-width:1080px){
-  .menu,.topo .acoes{display:none}
-  .abrir-menu{display:block}
-  .topo.aberto{height:auto}
-  .topo.aberto .wrap{flex-wrap:wrap;padding-top:9px;padding-bottom:18px}
-  .topo.aberto .menu{display:flex;flex-direction:column;gap:12px;width:100%;order:3;margin:8px 0 0}
-  .topo.aberto .acoes{display:flex;order:4}
+  /* Menu do celular: gaveta azul-noite em tela cheia */
+  .abrir-menu{display:block;position:relative;z-index:2}
+  .topo.aberto{background:var(--pergaminho);backdrop-filter:none}
+  .gaveta{display:flex;flex-direction:column;position:fixed;top:var(--topo);left:0;right:0;height:calc(100dvh - var(--topo));overflow:auto;
+    padding:clamp(20px,4vh,40px) var(--gut) calc(28px + env(safe-area-inset-bottom));background:var(--noite);color:var(--pergaminho);
+    opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+  .gaveta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(34vh,260px);pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpolygon points='0,40 0,34 64,0 100,22 100,40' fill='%23164070'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+  .topo.aberto .gaveta{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  .gaveta .menu{display:block;margin:0;position:relative;z-index:1}
+  .gaveta .menu li{border-bottom:1px solid rgba(254,249,239,.14);opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .topo.aberto .gaveta .menu li{opacity:1;transform:none}
+  .topo.aberto .gaveta .menu li:nth-child(2){transition-delay:.04s}
+  .topo.aberto .gaveta .menu li:nth-child(3){transition-delay:.08s}
+  .topo.aberto .gaveta .menu li:nth-child(4){transition-delay:.12s}
+  .topo.aberto .gaveta .menu li:nth-child(5){transition-delay:.16s}
+  .topo.aberto .gaveta .menu li:nth-child(6){transition-delay:.2s}
+  .gaveta .menu a{display:flex;align-items:center;justify-content:space-between;padding:clamp(12px,2.2vh,18px) 0;background:none;
+    font-size:clamp(22px,min(6.4vw,4.2vh),32px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--pergaminho)}
+  .gaveta .menu a::after{content:"";width:12px;height:12px;border:solid var(--claro);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:6px;opacity:.7;transition:transform .25s,opacity .25s}
+  .gaveta .menu a:hover,.gaveta .menu a:focus-visible{color:var(--claro)}
+  .gaveta .menu a:hover::after{opacity:1;transform:translateX(4px) rotate(45deg)}
+  .gaveta .acoes{display:flex;gap:10px;margin-top:auto;padding-top:28px;position:relative;z-index:1}
+  .gaveta .acoes a{flex:1;justify-content:center;text-align:center;padding:14px 18px;font-size:16px}
+  .gaveta .fantasma{border:1.5px solid rgba(254,249,239,.7);color:var(--pergaminho)}
+  .gaveta .fantasma:hover{background:var(--pergaminho);color:var(--tinta)}
+  .gaveta-contato{display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0 0;font-size:14px;position:relative;z-index:1}
+  .gaveta-contato a{color:rgba(254,249,239,.75);text-decoration:none}
+  html.menu-aberto{overflow:hidden}
 }
 @media (max-width:860px){
   :root{--topo:70px}
@@ -314,10 +339,23 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
 }
 @media (max-width:480px){
   body{font-size:16px}
-  .numeros{flex-direction:column;gap:12px}
-  .numeros li{padding:0;border-left:0;display:flex;align-items:baseline;gap:12px}
-  .numeros b{min-width:3.2ch}
-  .numeros span{margin:0}
+  /* Hero compacto para caber em telas baixas (iPhone SE) */
+  .hero{min-height:480px}
+  .hero .wrap{padding-top:24px;padding-bottom:24px}
+  .hero .lead{font-size:15px;line-height:1.5;margin:14px 0 18px}
+  .hero .ctas{flex-wrap:nowrap;gap:8px}
+  .hero .ctas .btn{flex:1 1 auto;font-size:14px;padding:12px 14px;white-space:nowrap;justify-content:center;text-align:center}
+  .numeros{margin-top:20px;padding-top:14px}
+  .numeros li{padding:0 10px}
+  .numeros b{font-size:26px}
+  .numeros span{font-size:12px;line-height:1.35;margin-top:4px}
+  .hero .credito{top:12px;bottom:auto;font-size:11px}
+}
+@media (max-width:360px){
+  .hero .ctas{gap:6px}
+  .hero .ctas .btn{font-size:12.5px;padding:11px 4px;min-width:0}
+  .hero .lead{font-size:14px;margin:12px 0 14px}
+  .numeros{margin-top:16px}
   .lateral .noticia{grid-template-columns:92px minmax(0,1fr);gap:14px}
   .processos a{grid-template-columns:56px minmax(0,1fr)}
 }
@@ -330,17 +368,20 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
   <div class="wrap">
     <a class="marca" href="#" aria-label="ONG Moradia e Cidadania, página inicial"><img src="img/logo-moradia.png" alt="ONG Moradia e Cidadania, criada pelos empregados da CAIXA" width="640" height="536"></a>
     <button class="abrir-menu" aria-expanded="false" aria-controls="menu-principal">Menu</button>
-    <ul class="menu" id="menu-principal">
-      <li><a href="#o-que-fazemos">O que fazemos</a></li>
-      <li><a href="#onde-estamos">Onde estamos</a></li>
-      <li><a href="#quem-somos">Quem somos</a></li>
-      <li><a href="#transparencia">Transparência</a></li>
-      <li><a href="#noticias">Notícias</a></li>
-      <li><a href="#contato">Contato</a></li>
-    </ul>
-    <div class="acoes">
-      <a class="fantasma" href="#participe">Doar</a>
-      <a class="btn btn-primario" href="#participe">Associe-se</a>
+    <div class="gaveta" id="menu-principal">
+      <ul class="menu">
+        <li><a href="#o-que-fazemos">O que fazemos</a></li>
+        <li><a href="#onde-estamos">Onde estamos</a></li>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#transparencia">Transparência</a></li>
+        <li><a href="#noticias">Notícias</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <div class="acoes">
+        <a class="fantasma" href="#participe">Doar</a>
+        <a class="btn btn-primario" href="#participe">Associe-se</a>
+      </div>
+      <p class="gaveta-contato"><a href="tel:+5531996688656">(31) 9 9668-8656</a><a href="mailto:administrativomg@gmail.com">administrativomg@gmail.com</a></p>
     </div>
   </div>
 </header>
@@ -603,7 +644,10 @@ h3{font-size:clamp(28px,2.6vw,34px);line-height:1.1}
 
   // Menu no celular
   const b=document.querySelector('.abrir-menu'),t=document.getElementById('topo');
-  b.addEventListener('click',()=>{const a=t.classList.toggle('aberto');b.setAttribute('aria-expanded',a);b.textContent=a?'Fechar':'Menu';});
+  function menu(a){t.classList.toggle('aberto',a);document.documentElement.classList.toggle('menu-aberto',a);b.setAttribute('aria-expanded',a);b.textContent=a?'Fechar':'Menu';}
+  b.addEventListener('click',()=>menu(!t.classList.contains('aberto')));
+  t.querySelectorAll('.gaveta a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&t.classList.contains('aberto')){menu(false);b.focus();}});
 
   // Mapa: lista e pontos destacam a mesma cidade
   const marcaveis=document.querySelectorAll('.minas [data-c]');
